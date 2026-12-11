@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vmod>
+  <name>Running Cost</name>
+  <version>1.0.0</version>
+  <description>Shows what an electric product costs to run (per day and per month) on the product page. Enter the watts per product under Attributes, group "Power (watts)". Free add-on by DIVELUX Wellness, MIT.</description>
+  <author>DIVELUX</author>
+  <setting>
+    <title>Electricity price</title>
+    <description>Price per kWh in your store currency, for example 0.18. Shoppers can change it.</description>
+    <key>price_kwh</key>
+    <default_value>0.18</default_value>
+    <function>text()</function>
+  </setting>
+  <setting>
+    <title>Hours per day</title>
+    <description>Starting value, 0 to 24. Shoppers can change it.</description>
+    <key>hours</key>
+    <default_value>4</default_value>
+    <function>text()</function>
+  </setting>
+  <install><![CDATA[
+    running_cost::install();
+  ]]></install>
+  <uninstall><![CDATA[
+    running_cost::uninstall();
+  ]]></uninstall>
+  <file name="includes/templates/default.catalog/views/box_product.inc.php">
+    <operation method="before" type="inline" onerror="warning">
+      <find><![CDATA[</article>]]></find>
+      <insert><![CDATA[  <?php echo running_cost::box(isset($attributes) ? $attributes : [], '{setting:price_kwh}', '{setting:hours}'); ?>
+]]></insert>
+    </operation>
+  </file>
+</vmod>
